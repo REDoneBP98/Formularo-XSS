@@ -1,0 +1,8 @@
+Para ejecutar el proyecto:
+1. Instala las dependencias de Python, de una de las siguientes maneras:
+   - De manera directa: `pip3 install -r requirements.txt`
+   - Con un entorno virtual (recomendado). Pasos en linux:
+       - `python3 -m venv .venv`
+       - `source .venv/bin/activate`
+       - `pip3 install -r requirements.txt`
+2. Después, ejecuta el proyecto: `fastapi dev`. Mira la salida de consola, y te dirá el puerto (probablemente: 127.0.0.1:8000)

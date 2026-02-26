@@ -3,70 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulario :D</title>
+    <title>Índice de formularios</title>
 </head>
-<body style="background-color: aliceblue; display: grid; place-items: center;" >
-<h1>A continuación el formulario con los fallos XSS</h1>
-
-    <form id="form-Vuln" action="main.html" method="post" style=" margin: 10px; width: 40%; background-color: bisque; border-radius: 2px; border: 2px solid black; padding: 5px;">
-        <legend>Formulario vulnerable</legend>
-
-        <br/>
-
-        <label for="campo-Vuln" >Usuario:</label>
-        <input type="text" name="campo-Vuln" id="campo-recoger-Vuln">
-
-
-        <div id="mostrador-Vuln" style=" margin: 10px;  background-color: aliceblue; border-radius: 3px; border: 2px solid black; width: 300px; text-align: center;">
-            <p>Aquí aparece el nombre de usuario</p>
-        </div>
-        
-
-        <input type="submit" value="mandar" id="btn-Vuln">
-
-        <br/>
-    </form>
-
-    <br/>
-    <br/>
-
-    <form method="post" style=" margin: 10px; width: 40%; background-color: bisque; border-radius: 2px; border: 2px solid black; padding: 5px;">
-        <legend>Formulario NO vulnerable</legend>
-
-        <br/>
-
-        <label for="campo-NO-Vuln" >Usuario:</label>
-        <input type="text" name="campo-NO-Vuln">
-
-        <div id="mostrador-NO-Vuln" style=" margin: 10px;  background-color: aliceblue; border-radius: 3px; border: 2px solid black; width: 300px; text-align: center;">
-            <p>Aquí aparece el nombre de usuario</p>
-        </div>
-
-        <input type="submit" value="mandar">
-    </form>
-
-
-    <!--En vez de hacer lo del alert a secas, mejor probar con:   <img src=x onerror=alert('hola')>   -->
-    <!--Pues parece ser que el propio navegador lo bloquea, (segun gpt e internet)-->
-
-    <script>
-        document.getElementById("form-Vuln").addEventListener("submit", function(event){
-            event.preventDefault();
-
-            let datos = document.getElementById('campo-recoger-Vuln').value;
-            document.getElementById('campo-recoger-Vuln').value = "";
-
-            console.log(datos);
-
-            if (datos == ""){
-                document.getElementById('mostrador-Vuln').innerHTML = "Sin nombre de usuario"
-            }else{
-                document.getElementById("mostrador-Vuln").innerHTML = datos;
-            };
-
-            
-        });
-
-    </script>
+<body style="background-color: aliceblue;" >
+<h1>Elige uno de los formularios para probar:</h1>
+    <ul>
+        <li>Formulario vulnerable: <a href="/vulnerable" target="_blank">aquí</a></li>
+        <li>Formulario no vulnerable v1: <a href="/no-vulnerable-v1" target="_blank">aquí</a></li>
+        <li>Formulario no vulnerable v2: <a href="/no-vulnerable-v2" target="_blank">aquí</a></li>
+    </ul>
 </body>
 </html>
